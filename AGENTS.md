@@ -113,3 +113,30 @@ xn_usage_{pid}           → Token 用量统计 { totalTokens, totalCost, sessio
 - **App 类有两个同名方法被调用**：`init()` 中调用了 `_bindProfiles()`，但早期版本遗留了重复定义。确保始终只保留一份
 - **Storage 类的 get/set 方法是重载的**：无参调用使用当前 profile 作用域，传 profileId 则指定作用域
 - **修改任何 JS 文件后检查括号平衡**：确保 `{` `}` `(` `)` `[` `]` 数量匹配
+
+## 需求提交流程（重要）
+
+用户提需求时请根据 **FEATURES.txt** 中的功能编号（F1–F10）快速定位代码。
+
+### 用户侧的约定
+用户只需说 "改 F3" / "给 F4 加个功能" 等，Agent 根据 FEATURES.md 的精确映射定位代码。
+
+### Agent 执行流程
+1. 先读 `FEATURES.md` 定位涉及的文件和函数
+2. 再读对应 JS 文件的头部注释确认依赖关系
+3. 改完代码后：
+   - 同步更新 `CHANGELOG.md`（追加新版本条目）
+   - 同步更新 `FEATURES.txt` 中的功能描述（如有变更）
+   - 同步更新 `FEATURES.md` 中的代码映射（如有变更）
+   - 执行 Git 提交 + 打 tag
+
+### Git 工作流
+```bash
+git add -A && git commit -m "v1.x.x - 简短说明"
+git tag -a v1.x.x -m "v1.x.x (日期)"
+```
+
+### 关键约束
+- 不要修改 JS 文件的头部注释块（`/** ... */`），除非功能职责有根本变化
+- 不要删除 FEATURES.md / FEATURES.txt / CHANGELOG.md
+- 每个版本 tag 名称必须唯一且递增
