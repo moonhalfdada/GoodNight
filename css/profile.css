@@ -26,3 +26,9 @@
 
 /* File sync status */
 .profile-name .file-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:#4caf50; margin-right:4px; vertical-align:middle; }
+.profile-subname { font-size:11px; color:var(--text-muted); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+.profile-edit { background:none; border:1px solid var(--primary); color:var(--primary); padding:4px 8px; border-radius:6px; font-size:12px; cursor:pointer; min-height:32px; margin-right:4px; }
+.profile-edit:active { background:var(--primary-bg); }
+
+.profile-actions { flex-shrink:0; margin-left:8px; display:flex; gap:4px; align-items:center; }

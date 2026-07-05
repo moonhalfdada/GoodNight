@@ -1,0 +1,28 @@
+﻿/* Profile items on home page */
+.profile-item { display:flex; align-items:center; justify-content:space-between; padding:12px; background:var(--card-bg); border:1px solid var(--border); border-radius:12px; margin-bottom:8px; cursor:pointer; transition:all 0.2s; min-height:48px; -webkit-tap-highlight-color:transparent; }
+.profile-item:active { transform:scale(0.98); background:var(--primary-bg); }
+.profile-item.active { border-color:var(--primary); background:var(--primary-bg); }
+.profile-info { flex:1; min-width:0; }
+.profile-name { font-size:14px; font-weight:600; color:var(--text); margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.profile-stats { font-size:11px; color:var(--text-muted); }
+.profile-actions { flex-shrink:0; margin-left:8px; }
+.profile-del { background:none; border:1px solid #ff3b5c; color:#ff3b5c; padding:4px 10px; border-radius:6px; font-size:12px; cursor:pointer; min-height:32px; }
+.profile-del:active { background:#fff5f5; }
+
+/* Android touch improvements */
+@media (hover: none) and (pointer: coarse) {
+  .icon-btn { min-width:44px; min-height:44px; }
+  .primary-btn { min-height:48px; }
+  .profile-del { min-width:44px; min-height:36px; }
+  .upload-btn { min-height:36px; }
+  .voice-action-btn { min-height:44px; }
+}
+
+/* Better scrollbar for mobile */
+.chat-messages { scroll-behavior:smooth; }
+.chat-messages::-webkit-scrollbar { width:3px; }
+.chat-messages::-webkit-scrollbar-track { background:transparent; }
+.chat-messages::-webkit-scrollbar-thumb { background:rgba(0,0,0,0.15); border-radius:2px; }
+
+/* File sync status */
+.profile-name .file-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:#4caf50; margin-right:4px; vertical-align:middle; }

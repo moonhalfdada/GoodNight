@@ -1,26 +1,4 @@
-﻿/**
- * app.js — 应用主控制器
- * ======================
- * 依赖: 所有其他 JS 文件 (storage, api, memory, character, voice, chat)
- * 被依赖: 无 (入口文件, 通过 index.html 加载)
- *
- * 类:
- *   App — 路由导航, 设置双向绑定, 图片上传, 存档管理, 消费记录, 导入导出
- *
- * 关键方法:
- *   F1/F10: _goToPage / _renderProfiles / _bindProfiles / _switchProfile
- *   F2/F7: _bindSettings / _loadSettings / _loadVoiceList
- *   F3: _bindCharImport / _renderCharacters
- *   F6: _bindMemory / _renderMemories
- *   F7: _bindImageUpload
- *   F8: _bindProfiles 中的 btn-file-sync 按钮逻辑
- *   F9: _showCostRecords
- *
- * 约束:
- *   不要重复定义同名方法 (JS class 中后定义的会覆盖先定义的)
- *   修改路由时确保 backBtn 在所有页面正确显示/隐藏
- */
-class App {
+﻿/** * app.js — 应用主控制器 * ====================== * 依赖: 所有其他 JS 文件 (storage, api, memory, character, voice, chat) * 被依赖: 无 (入口文件, 通过 index.html 加载) * * 类: *   App — 路由导航, 设置双向绑定, 图片上传, 存档管理, 消费记录, 导入导出 * * 关键方法: *   F1/F10: _goToPage / _renderProfiles / _bindProfiles / _switchProfile *   F2/F7: _bindSettings / _loadSettings / _loadVoiceList *   F3: _bindCharImport / _renderCharacters *   F6: _bindMemory / _renderMemories *   F7: _bindImageUpload *   F8: _bindProfiles 中的 btn-file-sync 按钮逻辑 *   F9: _showCostRecords * * 约束: *   不要重复定义同名方法 (JS class 中后定义的会覆盖先定义的) *   修改路由时确保 backBtn 在所有页面正确显示/隐藏 */class App {
   constructor() {
     this.currentPage = "home";
     this.chat = null;
@@ -77,9 +55,13 @@ class App {
       backBtn.style.display = "none";
       titleEl.textContent = Storage.getSettings().name || "小暖";
       this._renderProfiles();
+      var homeTitle = document.querySelector(".home-title");
+      if (homeTitle) homeTitle.textContent = Storage.getSettings().name || "小暖";
    } else if (page === "chat") {
       backBtn.style.display = "flex";
      titleEl.textContent = Storage.getSettings().name || "小暖";
+      var chatInput = document.getElementById("chat-input");
+      if (chatInput) chatInput.placeholder = "发消息给" + (Storage.getSettings().name || "小暖") + "...";
       if (this.chat) this.chat._applyTheme();
       var self = this;
       setTimeout(function() { self.chat._scrollToBottom(); }, 100);
@@ -657,8 +639,10 @@ class App {
       var fileIndicator = FileSync.isReady() ? ' <span style="font-size:11px;color:var(--text-muted)">📁</span>' : '';
       html += '<div class="profile-item' + (isActive ? ' active' : '') + '" data-id="' + p.id + '">'
         + '<div class="profile-info">'
-        + '<div class="profile-name">' + self._escapeHtml(p.name) + fileIndicator + (isActive ? ' <span style="font-size:11px;color:var(--primary)">✓ 当前</span>' : '') + '</div>'
-        + '<div class="profile-stats">Tokens: ' + (usage.totalTokens || 0) + ' | 费用: ¥' + (usage.totalCost * 7.3).toFixed(3) + '</div>'
+      var charName = (Storage.getSettings(p.id).name) || '未设定角色';
+        + '<div class="profile-name">' + self._escapeHtml(charName) + fileIndicator
+        + '<div class="profile-subname">存档: ' + self._escapeHtml(p.name) + '</div>' + (isActive ? ' <span style="font-size:11px;color:var(--primary)">✓ 当前</span>' : '') + '</div>'
+        + '<div class="profile-stats">ⓘ ' + (usage.totalTokens || 0) + ' Tokens | ¥' + (usage.totalCost * 7.3).toFixed(3) + '</div>'
     var existing = Storage.getSettings();
     s.avatarData = existing.avatarData;
         + '</div>' + '</div>';
@@ -692,13 +676,31 @@ class App {
         }
         Storage.deleteProfile(pid);
         self._renderProfiles();
+      })
+    // Rename profile
+    container.querySelectorAll(".profile-edit").forEach(function(btn) {
+      btn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        var pid = this.dataset.id;
+        var profiles = Storage.getProfiles();
+        var profile = profiles.find(function(p) { return p.id === pid; });
+        if (!profile) return;
+        var newName = prompt("请输入新的存档名称：", profile.name);
+        if (newName && newName.trim()) {
+          profile.name = newName.trim();
+          Storage.saveProfiles(profiles);
+          self._renderProfiles();
+        }
       });
+    });;
     });
   }
 
   _switchProfile(newId) {
     if (newId === Storage.getCurrentProfileId()) return;
     var s = this._getSettingsFromUI();
+    var existing = Storage.getSettings();
+    s.avatarData = existing.avatarData;
     s.bgData = existing.bgData;
     s.voiceDesc = existing.voiceDesc;
     s.relationship = existing.relationship;
@@ -716,13 +718,14 @@ class App {
   _showCostRecords() {
     var profiles = Storage.getProfiles();
     var msg = "📊 消费记录\n" + "=".repeat(30) + "\n";
-    var totalCost = 0;
+    var charName = (Storage.getSettings(p.id).name) || '未设定';
+      var totalCost = 0;
     var totalTokens = 0;
     for (var i = 0; i < profiles.length; i++) {
       var p = profiles[i];
       var usage = Storage.getUsage(p.id);
       var costYuan = (usage.totalCost || 0) * 7.3;
-      msg += "\n📁 " + p.name + "\n";
+      msg += "\n📁 " + charName + " (存档: " + p.name + ")\n";
       msg += "   Tokens: " + (usage.totalTokens || 0) + "\n";
       msg += "   费用: ¥" + costYuan.toFixed(4) + "\n";
       msg += "   会话: " + (usage.sessions || 0) + " 次\n";

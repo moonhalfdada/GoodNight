@@ -102,16 +102,35 @@ class VoiceManager {
       }
     };
 
-    this.recognizer.onerror = (event) => {
+        this.recognizer.onerror = (event) => {
       if (event.error === 'not-allowed') {
-        this.chat._showToast('请允许麦克风权限');
+        this.chat._showToast('????????');
+        this._cancelRecording();
+      } else if (event.error === 'language-not-supported') {
+        if (this._langFallbackDone) {
+          this.chat._showToast('?????????????????"??????"??');
+          this._cancelRecording();
+        } else {
+          this._langFallbackDone = true;
+          this.chat._showToast('??????????...');
+          this._stopRecording();
+          this.overlay.style.display = 'none';
+          var s = Storage.getSettings();
+          s.sttLang = 'zh';
+          Storage.saveSettings(s);
+          var self = this;
+          setTimeout(() => {
+            self.recognizer = null;
+            self._startRecording();
+          }, 500);
+        }
       } else if (event.error !== 'no-speech' && event.error !== 'aborted') {
-        this.chat._showToast('语音识别错误: ' + event.error);
+        this.chat._showToast('??????: ' + event.error);
+        this._cancelRecording();
+      } else {
+        this._cancelRecording();
       }
-      this._cancelRecording();
-    };
-
-    this.recognizer.onend = () => {
+    };this.recognizer.onend = () => {
       // Auto-send if we got text
       if (this.recognitionText && this.recognitionText.trim()) {
         this._sendRecognizedText();

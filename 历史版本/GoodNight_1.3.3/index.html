@@ -1,0 +1,356 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ff6b9d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GoodNight">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>GoodNight · 虚拟女友</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/addons.css">
+<link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+<div id="app">
+  <header id="app-header">
+    <div class="header-left">
+      <button id="btn-back" class="icon-btn" style="display:none" aria-label="返回">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="header-center">
+      <span id="header-title">GoodNight</span>
+    </div>
+   <div class="header-right">
+      <button id="btn-settings" class="icon-btn" aria-label="设置">
+       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+     </button>
+      <button id="btn-speaker" class="icon-btn" aria-label="语音播报">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+   </div>
+  </header>
+
+  <main id="page-home" class="page active">
+    <div class="home-content">
+      <div class="avatar-large">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="28" r="14" fill="#ff8fab" opacity="0.6"/>
+              <ellipse cx="40" cy="62" rx="22" ry="18" fill="#ff8fab" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <h1 class="home-title">GoodNight</h1>
+      <p class="home-subtitle">你的 AI 女友，随时陪着你</p>
+      <button id="btn-start-chat" class="primary-btn">开始聊天</button>
+      <p class="home-hint">第一次使用？先点击右上角 &#x2699; 设置 API</p>
+      <div style="margin-top:24px;width:100%;max-width:320px">
+        <div id="profile-list" style="margin-bottom:12px"></div>
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <input type="text" id="profile-name-input" placeholder="新存档名称" style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:var(--bg);color:var(--text);outline:none">
+          <button id="btn-create-profile" style="background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer">新建存档</button>
+        </div>
+       <div style="display:flex;gap:8px">
+         <button id="btn-cost-records" style="flex:1;background:var(--card-bg);color:var(--text);border:1px solid var(--border);padding:10px;border-radius:10px;font-size:13px;cursor:pointer">📊 消费记录</button>
+          <button id="btn-file-sync" style="flex:1;background:var(--card-bg);color:var(--text);border:1px solid var(--border);padding:10px;border-radius:10px;font-size:13px;cursor:pointer">💾 同步文件夹</button>
+         <button id="btn-export-chat" style="flex:1;background:var(--card-bg);color:var(--text);border:1px solid var(--border);padding:10px;border-radius:10px;font-size:13px;cursor:pointer">💾 导出聊天</button>
+         <button id="btn-import-chat" style="flex:1;background:var(--card-bg);color:var(--text);border:1px solid var(--border);padding:10px;border-radius:10px;font-size:13px;cursor:pointer">📂 导入聊天</button>
+       </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="page-chat" class="page">
+    <div id="chat-messages" class="chat-messages">
+      <div class="chat-welcome">
+        <div class="avatar-small">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="14" r="7" fill="#ff8fab" opacity="0.6"/>
+            <ellipse cx="20" cy="31" rx="11" ry="9" fill="#ff8fab" opacity="0.4"/>
+          </svg>
+        </div>
+        <p class="welcome-text">嘿～你终于来了，我等你好久啦 &#x2764;&#xFE0F;</p>
+      </div>
+    </div>
+    <div id="chat-input-area" class="chat-input-area">
+      <button id="btn-voice" class="icon-btn voice-btn" aria-label="语音输入">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="9" y="2" width="6" height="11" rx="3"/>
+          <path d="M5 10a7 7 0 0 0 14 0"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+      </button>
+      <div id="text-input-wrapper" class="text-input-wrapper">
+        <textarea id="chat-input" rows="1" placeholder="发消息给小暖..." enterkeyhint="send"></textarea>
+      </div>
+      <button id="btn-send" class="icon-btn send-btn" aria-label="发送">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+    <div id="voice-recording-overlay" class="voice-overlay" style="display:none">
+      <div class="voice-overlay-content">
+        <div class="voice-wave">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="voice-status">正在录音...</p>
+        <p class="voice-timer" id="voice-timer">0:00</p>
+        <div class="voice-actions">
+          <button id="btn-cancel-voice" class="voice-action-btn cancel">取消</button>
+          <button id="btn-send-voice" class="voice-action-btn send">发送</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="page-settings" class="page">
+    <div class="settings-scroll">
+      <div class="settings-section">
+        <h2 class="section-title">API 配置</h2>
+        <div class="setting-item">
+          <label class="setting-label">API 提供商</label>
+          <select id="setting-provider" class="setting-select">
+            <option value="openai">OpenAI (ChatGPT)</option>
+            <option value="anthropic">Anthropic (Claude)</option>
+            <option value="deepseek">DeepSeek</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">API Key</label>
+          <div class="input-with-toggle">
+            <input type="password" id="setting-api-key" class="setting-input" placeholder="sk-...">
+            <button id="btn-toggle-key" class="toggle-btn" aria-label="显示/隐藏">显示</button>
+          </div>
+        </div>
+        <div class="setting-item" id="setting-model-group">
+          <label class="setting-label">模型</label>
+          <select id="setting-model" class="setting-select">
+            <option value="gpt-4o">GPT-4o</option>
+            <option value="gpt-4o-mini">GPT-4o Mini</option>
+            <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">API 地址 (可选)</label>
+          <input type="text" id="setting-api-url" class="setting-input" placeholder="留空用默认地址">
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h2 class="section-title">女友设定</h2>
+        <div class="setting-item">
+          <label class="setting-label">她的名字</label>
+          <input type="text" id="setting-name" class="setting-input" value="小暖">
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">你的名字</label>
+          <input type="text" id="setting-user-name" class="setting-input" placeholder="你的昵称">
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">性格特点</label>
+          <textarea id="setting-personality" class="setting-textarea" rows="3">温柔体贴、有点小调皮、很会关心人、偶尔撒个娇</textarea>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">你们的背景故事</label>
+          <textarea id="setting-backstory" class="setting-textarea" rows="3" placeholder="例如：你们是在大学认识的..."></textarea>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">外貌描述</label>
+          <textarea id="setting-appearance" class="setting-textarea" rows="2" placeholder="例如：长发及腰，笑起来有两个小酒窝..."></textarea>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">喜欢的事物</label>
+          <input type="text" id="setting-likes" class="setting-input" placeholder="例如：喝奶茶、看日落、撸猫">
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">不喜欢的事物</label>
+          <input type="text" id="setting-dislikes" class="setting-input" placeholder="例如：下雨天、吃香菜">
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">职业</label>
+          <input type="text" id="setting-occupation" class="setting-input" placeholder="例如：平面设计师">
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">沟通风格</label>
+          <select id="setting-comm-style" class="setting-select">
+            <option value="温柔体贴、爱撒娇">温柔体贴、爱撒娇</option>
+            <option value="活泼调皮、爱开玩笑">活泼调皮、爱开玩笑</option>
+            <option value="知性优雅、成熟稳重">知性优雅、成熟稳重</option>
+            <option value="高冷傲娇、外冷内热">高冷傲娇、外冷内热</option>
+            <option value="软萌可爱、黏人">软萌可爱、黏人</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">声线描述</label>
+          <textarea id="setting-voice-desc" class="setting-textarea" rows="2" placeholder="例如：轻柔甜美、慵懒低柔、清亮活泼..."></textarea>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h2 class="section-title">形象设置</h2>
+        <div class="setting-item">
+          <label class="setting-label">她的头像</label>
+          <div class="image-upload-area">
+            <div class="image-preview" id="avatar-preview"></div>
+            <input type="file" id="avatar-upload" accept="image/*" style="display:none">
+            <button id="btn-upload-avatar" class="upload-btn">上传图片</button>
+            <button id="btn-clear-avatar" class="upload-btn" style="color:#ff3b5c">清除</button>
+          </div>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">聊天背景</label>
+          <div class="image-upload-area">
+            <div class="image-preview rect" id="bg-preview"></div>
+            <input type="file" id="bg-upload" accept="image/*" style="display:none">
+            <button id="btn-upload-bg" class="upload-btn">上传图片</button>
+            <button id="btn-clear-bg" class="upload-btn" style="color:#ff3b5c">清除</button>
+          </div>
+        </div>
+        <div class="setting-item" id="bg-options" style="display:none">
+          <label class="setting-label">背景亮度</label>
+          <div class="range-group">
+            <input type="range" id="setting-bg-brightness" min="0.1" max="1" step="0.05" value="0.6">
+            <span class="range-value" id="bg-brightness-val">0.6</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h2 class="section-title">语音设置</h2>
+        <div class="setting-item">
+          <label class="setting-label">语音引擎</label>
+          <select id="setting-tts-provider" class="setting-select">
+            <option value="system">系统语音 (免费)</option>
+            <option value="openai-tts">OpenAI TTS (需API Key)</option>
+            <option value="deepseek-tts">DeepSeek TTS (需API Key)</option>
+          </select>
+        </div>
+        <div class="setting-item" id="tts-api-section" style="display:none">
+          <label class="setting-label">TTS API Key (留空共用主Key)</label>
+          <input type="password" id="setting-tts-api-key" class="setting-input" placeholder="留空则共用聊天 API Key">
+        </div>
+        <div class="setting-item" id="tts-api-url-section" style="display:none">
+          <label class="setting-label">TTS API 地址 (可选)</label>
+          <input type="text" id="setting-tts-api-url" class="setting-input" placeholder="留空用默认">
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">AI 语音角色</label>
+          <select id="setting-tts-voice" class="setting-select">
+            <option value="alloy">Alloy (中性温暖)</option>
+            <option value="echo">Echo (沉稳男声)</option>
+            <option value="fable">Fable (英式叙事)</option>
+            <option value="nova">Nova (柔和女声)</option>
+            <option value="shimmer">Shimmer (清亮女声)</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">系统语音选择</label>
+          <select id="setting-system-voice" class="setting-select">
+            <option value="">默认语音</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">语速 (Rate)</label>
+          <div class="range-group">
+            <input type="range" id="setting-tts-rate" min="0.5" max="2" step="0.1" value="1.0">
+            <span class="range-value" id="tts-rate-val">1.0</span>
+          </div>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">音高 (Pitch)</label>
+          <div class="range-group">
+            <input type="range" id="setting-tts-pitch" min="0.5" max="2" step="0.1" value="1.0">
+            <span class="range-value" id="tts-pitch-val">1.0</span>
+          </div>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">自动朗读回复</label>
+          <label class="switch">
+            <input type="checkbox" id="setting-auto-tts">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">语音识别语言</label>
+          <select id="setting-stt-lang" class="setting-select">
+            <option value="zh-CN">中文</option>
+            <option value="en-US">English</option>
+            <option value="ja-JP">日本語</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h2 class="section-title">聊天管理</h2>
+        <div class="setting-item">
+          <label class="setting-label">上下文记忆条数</label>
+          <select id="setting-context-count" class="setting-select">
+            <option value="10">10 条</option>
+            <option value="20">20 条</option>
+            <option value="50">50 条</option>
+            <option value="0">不限制</option>
+          </select>
+        </div>
+        <button id="btn-clear-history" class="danger-btn">清除所有聊天记录</button>
+      </div>
+
+            <div class="settings-section">
+        <h2 class="section-title">长期记忆</h2>
+        <p class="setting-item-hint">小暖会自动记录聊到的重要事项。你也可以手动添加、编辑或删除。</p>
+        <div class="memory-list" id="memory-list"></div>
+        <div class="add-memory-bar">
+          <select id="memory-category">
+            <option value="个人信息">个人信息</option>
+            <option value="喜好">喜好</option>
+            <option value="经历">经历</option>
+            <option value="约定">约定</option>
+            <option value="情感">情感</option>
+            <option value="习惯">习惯</option>
+            <option value="其他">其他</option>
+          </select>
+          <input type="text" id="memory-input" placeholder="添加一条记忆...">
+          <button id="btn-add-memory" class="add-btn">添加</button>
+        </div>
+        <button id="btn-clear-memories" class="danger-btn" style="margin-top:12px">清除所有记忆</button>
+      </div>
+
+      <div class="settings-section">
+        <h2 class="section-title">角色导入</h2>
+        <p class="setting-item-hint">输入角色描述（如游戏"鸣潮"中的洛瑟菈），AI 会自动生成女友设定。</p>
+        <div class="import-area">
+          <textarea id="char-import-text" placeholder="例如：游戏《鸣潮》中的角色洛瑟菈，她是残星会的干部，性格高傲自信..."></textarea>
+          <button id="btn-import-char" class="import-btn">AI 自动生成角色设定</button>
+        </div>
+        <div id="generated-chars" style="margin-top:12px"></div>
+      </div>
+
+      <div class="settings-section settings-about">
+        <p>小暖 v1.0 · 你的 AI 伴侣</p>
+        <p class="about-note">所有数据仅保存在本地设备中</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/api.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/character.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
+
+

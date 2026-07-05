@@ -1,0 +1,49 @@
+﻿section-title + .setting-item-hint { font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.5; }
+
+/* image upload */
+.image-upload-area { display:flex; align-items:center; gap:12px; }
+.image-preview { width:64px; height:64px; border-radius:50%; overflow:hidden; background:var(--bg); flex-shrink:0; border:2px solid var(--border); }
+.image-preview.rect { border-radius:8px; }
+.image-preview img { width:100%; height:100%; object-fit:cover; }
+.upload-btn { background:var(--bg); border:1px solid var(--border); padding:8px 16px; border-radius:var(--radius-sm); font-size:13px; color:var(--text-secondary); cursor:pointer; }
+.upload-btn:active { background:var(--border); }
+
+/* memory list */
+.memory-list { max-height:300px; overflow-y:auto; }
+.memory-item { display:flex; gap:8px; padding:10px; background:var(--primary-bg); border-radius:var(--radius-sm); margin-bottom:8px; align-items:flex-start; }
+.memory-tag { font-size:11px; background:var(--primary); color:#fff; padding:2px 8px; border-radius:10px; white-space:nowrap; flex-shrink:0; margin-top:2px; }
+.memory-content { flex:1; font-size:13px; line-height:1.5; color:var(--text); }
+.memory-actions { display:flex; gap:4px; flex-shrink:0; }
+.memory-actions button { background:none; border:none; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; color:var(--text-secondary); }
+.memory-actions button:active { background:var(--border); }
+.memory-actions button.del { color:#ff3b5c; }
+.add-memory-bar { display:flex; gap:8px; margin-top:12px; }
+.add-memory-bar select { width:80px; flex-shrink:0; padding:8px; border:1px solid var(--border); border-radius:var(--radius-sm); font-size:12px; background:var(--bg); color:var(--text); }
+.add-memory-bar input { flex:1; padding:8px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); font-size:13px; background:var(--bg); color:var(--text); outline:none; }
+.add-memory-bar input:focus { border-color:var(--primary); }
+.add-memory-bar .add-btn { background:var(--primary); color:#fff; border:none; padding:8px 16px; border-radius:var(--radius-sm); font-size:13px; cursor:pointer; }
+
+/* range slider */
+.range-group { display:flex; align-items:center; gap:12px; }
+.range-group input[type=range] { flex:1; -webkit-appearance:none; appearance:none; height:4px; background:var(--border); border-radius:2px; outline:none; }
+.range-group input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:var(--primary); cursor:pointer; }
+.range-group .range-value { min-width:32px; text-align:center; font-size:13px; color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+
+/* character card */
+.char-card { background:var(--primary-bg); border-radius:var(--radius-sm); padding:12px; margin-bottom:10px; }
+.char-card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.char-card-name { font-size:15px; font-weight:600; color:var(--primary); }
+.char-card-actions { display:flex; gap:6px; }
+.char-card-actions button { background:none; border:none; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:13px; color:var(--text-secondary); }
+.char-card-actions button:active { background:rgba(0,0,0,0.05); }
+.char-card-detail { font-size:12px; color:var(--text-secondary); line-height:1.5; margin-bottom:8px; }
+.char-card-apply { width:100%; padding:8px; background:var(--primary); color:#fff; border:none; border-radius:var(--radius-sm); font-size:13px; cursor:pointer; }
+.char-card-apply:active { opacity:0.8; }
+
+/* import area */
+.import-area { margin-top:12px; }
+.import-area textarea { width:100%; min-height:80px; padding:10px; border:1px solid var(--border); border-radius:var(--radius-sm); font-size:13px; font-family:inherit; resize:vertical; background:var(--bg); outline:none; }
+.import-area textarea:focus { border-color:var(--primary); }
+.import-area .import-btn { width:100%; padding:10px; background:linear-gradient(135deg,var(--primary-light),var(--primary)); color:#fff; border:none; border-radius:var(--radius-sm); font-size:14px; cursor:pointer; margin-top:8px; }
+.import-area .import-btn:active { opacity:0.8; }
+.import-area .import-btn.loading { opacity:0.6; pointer-events:none; }
